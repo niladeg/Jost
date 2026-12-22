@@ -1,0 +1,1151 @@
+{
+  "tolerances": {
+    "lambda2_mesh_relative": 5e-06,
+    "sturm_lambda1_extrapolated_relative": 1e-07,
+    "float64_rate_relative": 1e-10,
+    "tilted_intercept_absolute": 1e-05,
+    "tilted_fit_degree_difference": 1e-05,
+    "tilted_coefficient_mesh": 1e-07,
+    "lambda2_extrapolation_relative": 1e-08,
+    "nodal_margin_over_residual_or_epsilon": 100
+  },
+  "nonzero_robin_test": {
+    "computed": 0.746935404720773,
+    "exact": 0.7469354336904673,
+    "slope": -0.2,
+    "meshes": [
+      1500,
+      3000,
+      6000
+    ],
+    "mesh_values": [
+      0.7469349692619858,
+      0.7469353175546871,
+      0.746935404720773
+    ],
+    "order_ratio": 3.995736389116771,
+    "extrapolated": 0.746935433776135
+  },
+  "tilted_symmetric_limit": {
+    "D": 0.05,
+    "epsilon": 0.0,
+    "xa": -1.0,
+    "xs": 0.0,
+    "b": 1.0,
+    "barrier": 0.25,
+    "scaled_top": 2.438488348727292,
+    "scaled_beyond": 4.91648244909339,
+    "ratio_beyond_to_twice_top": 1.0081004593807932,
+    "sqrtD_coefficient": 0.03622635564885881,
+    "predicted_coefficient": 0.0
+  },
+  "tilted_quartic": [
+    {
+      "epsilon": 0.1,
+      "rows": [
+        {
+          "D": 0.003,
+          "epsilon": 0.1,
+          "xa": -1.0466805318046022,
+          "xs": 0.10103125788101082,
+          "b": 0.9456492739235914,
+          "barrier": 0.3574115893738574,
+          "scaled_top": 2.0993206733074365,
+          "scaled_beyond": 4.23857310415784,
+          "ratio_beyond_to_twice_top": 1.00951063790556,
+          "sqrtD_coefficient": 0.1736396972379644,
+          "predicted_coefficient": 0.1689219326945359,
+          "ratio_richardson": 1.009510637905559,
+          "coefficient_richardson": 0.17363969723794415,
+          "mesh_relative_change": 3.3306690738754696e-15,
+          "coefficient_extrapolation_change": 2.432376777795247e-13,
+          "mesh_ratios": [
+            1.0095106379056167,
+            1.0095106379055634,
+            1.00951063790556
+          ],
+          "meshes": [
+            3000,
+            6000,
+            12000
+          ]
+        },
+        {
+          "D": 0.0015,
+          "epsilon": 0.1,
+          "xa": -1.0466805318046022,
+          "xs": 0.10103125788101082,
+          "b": 0.9456492739235914,
+          "barrier": 0.3574115893738574,
+          "scaled_top": 2.1007057879230535,
+          "scaled_beyond": 4.229328906740959,
+          "ratio_beyond_to_twice_top": 1.0066447503156675,
+          "sqrtD_coefficient": 0.1715667154152439,
+          "predicted_coefficient": 0.1689219326945359,
+          "ratio_richardson": 1.0066447503156644,
+          "coefficient_richardson": 0.17156671541516363,
+          "mesh_relative_change": 9.2148511043888e-15,
+          "coefficient_extrapolation_change": 9.689052308752329e-13,
+          "mesh_ratios": [
+            1.006644750315827,
+            1.0066447503156768,
+            1.0066447503156675
+          ],
+          "meshes": [
+            3000,
+            6000,
+            12000
+          ]
+        },
+        {
+          "D": 0.00075,
+          "epsilon": 0.1,
+          "xa": -1.0466805318046022,
+          "xs": 0.10103125788101082,
+          "b": 0.9456492739235914,
+          "barrier": 0.3574115893738574,
+          "scaled_top": 2.102565616912827,
+          "scaled_beyond": 4.224762172133435,
+          "ratio_beyond_to_twice_top": 1.004668329527952,
+          "sqrtD_coefficient": 0.17046329255511442,
+          "predicted_coefficient": 0.1689219326945359,
+          "ratio_richardson": 1.004668329527943,
+          "coefficient_richardson": 0.17046329255479012,
+          "mesh_relative_change": 2.631228568361621e-14,
+          "coefficient_extrapolation_change": 3.859371154101792e-12,
+          "mesh_ratios": [
+            1.0046683295284013,
+            1.0046683295279784,
+            1.004668329527952
+          ],
+          "meshes": [
+            3000,
+            6000,
+            12000
+          ]
+        },
+        {
+          "D": 0.000375,
+          "epsilon": 0.1,
+          "xa": -1.0466805318046022,
+          "xs": 0.10103125788101082,
+          "b": 0.9456492739235914,
+          "barrier": 0.3574115893738574,
+          "scaled_top": 2.1043246554615074,
+          "scaled_beyond": 4.222492251217514,
+          "ratio_beyond_to_twice_top": 1.0032891645922057,
+          "sqrtD_coefficient": 0.1698517291806392,
+          "predicted_coefficient": 0.1689219326945359,
+          "ratio_richardson": 1.003289164592181,
+          "coefficient_richardson": 0.16985172917936645,
+          "mesh_relative_change": 7.416289804496046e-14,
+          "coefficient_extrapolation_change": 1.541075302125814e-11,
+          "mesh_ratios": [
+            1.0032891645934727,
+            1.0032891645922801,
+            1.0032891645922057
+          ],
+          "meshes": [
+            3000,
+            6000,
+            12000
+          ]
+        },
+        {
+          "D": 0.0001875,
+          "epsilon": 0.1,
+          "xa": -1.0466805318046022,
+          "xs": 0.10103125788101082,
+          "b": 0.9456492739235914,
+          "barrier": 0.3574115893738574,
+          "scaled_top": 2.1057927975189563,
+          "scaled_beyond": 4.221360605487517,
+          "ratio_beyond_to_twice_top": 1.0023209810720983,
+          "sqrtD_coefficient": 0.1695004918307704,
+          "predicted_coefficient": 0.1689219326945359,
+          "ratio_richardson": 1.0023209810720282,
+          "coefficient_richardson": 0.1695004918256462,
+          "mesh_relative_change": 2.0983215165415459e-13,
+          "coefficient_extrapolation_change": 6.144183740710794e-11,
+          "mesh_ratios": [
+            1.0023209810756737,
+            1.0023209810723086,
+            1.0023209810720983
+          ],
+          "meshes": [
+            3000,
+            6000,
+            12000
+          ]
+        },
+        {
+          "D": 0.0001,
+          "epsilon": 0.1,
+          "xa": -1.0466805318046022,
+          "xs": 0.10103125788101082,
+          "b": 0.9456492739235914,
+          "barrier": 0.3574115893738574,
+          "scaled_top": 2.1068495789956,
+          "scaled_beyond": 4.220833255228726,
+          "ratio_beyond_to_twice_top": 1.0016930722792576,
+          "sqrtD_coefficient": 0.16930722792576347,
+          "predicted_coefficient": 0.1689219326945359,
+          "ratio_richardson": 1.001693072279078,
+          "coefficient_richardson": 0.16930722790780006,
+          "mesh_relative_change": 5.382361223382759e-13,
+          "coefficient_extrapolation_change": 2.1573853814516042e-10,
+          "mesh_ratios": [
+            1.001693072288425,
+            1.0016930722797968,
+            1.0016930722792576
+          ],
+          "meshes": [
+            3000,
+            6000,
+            12000
+          ]
+        },
+        {
+          "D": 5e-05,
+          "epsilon": 0.1,
+          "xa": -1.0466805318046022,
+          "xs": 0.10103125788101082,
+          "b": 0.9456492739235914,
+          "barrier": 0.3574115893738574,
+          "scaled_top": 2.10774469876797,
+          "scaled_beyond": 4.2205321260897755,
+          "ratio_beyond_to_twice_top": 1.0011962379876422,
+          "sqrtD_coefficient": 0.1691735985949547,
+          "predicted_coefficient": 0.1689219326945359,
+          "ratio_richardson": 1.0011962379871344,
+          "coefficient_richardson": 0.16917359852313868,
+          "mesh_relative_change": 1.5214496329463145e-12,
+          "coefficient_extrapolation_change": 8.621691709124346e-10,
+          "mesh_ratios": [
+            1.0011962380135475,
+            1.0011962379891655,
+            1.0011962379876422
+          ],
+          "meshes": [
+            3000,
+            6000,
+            12000
+          ]
+        }
+      ],
+      "fit_intercept": 0.16892541573385836,
+      "predicted": 0.1689219326945359,
+      "fits": {
+        "last4_degree2": 0.168923388164275,
+        "last4_degree3": 0.16892169979435467,
+        "last5_degree2": 0.16892541573385836,
+        "last5_degree3": 0.16892134979697043
+      },
+      "fit_degree_difference": 4.065936887925892e-06,
+      "fit_points": 5
+    },
+    {
+      "epsilon": -0.1,
+      "rows": [
+        {
+          "D": 0.003,
+          "epsilon": -0.1,
+          "xa": -0.9456492739235914,
+          "xs": -0.10103125788101082,
+          "b": 1.0466805318046022,
+          "barrier": 0.15766495734760558,
+          "scaled_top": 2.4983406736797114,
+          "scaled_beyond": 4.950046769502965,
+          "ratio_beyond_to_twice_top": 0.9906668897585188,
+          "sqrtD_coefficient": -0.17039850036472473,
+          "predicted_coefficient": -0.1689219326945359,
+          "ratio_richardson": 0.9906668897585199,
+          "coefficient_richardson": -0.17039850036470447,
+          "mesh_relative_change": 3.3306690738754696e-15,
+          "coefficient_extrapolation_change": 2.3310277453871117e-13,
+          "mesh_ratios": [
+            0.9906668897584642,
+            0.9906668897585156,
+            0.9906668897585188
+          ],
+          "meshes": [
+            3000,
+            6000,
+            12000
+          ]
+        },
+        {
+          "D": 0.0015,
+          "epsilon": -0.1,
+          "xa": -0.9456492739235914,
+          "xs": -0.10103125788101082,
+          "b": 1.0466805318046022,
+          "barrier": 0.15766495734760558,
+          "scaled_top": 2.4835951114784223,
+          "scaled_beyond": 4.934617361221469,
+          "ratio_beyond_to_twice_top": 0.9934423969541505,
+          "sqrtD_coefficient": -0.16931658258409465,
+          "predicted_coefficient": -0.1689219326945359,
+          "ratio_richardson": 0.9934423969541536,
+          "coefficient_richardson": -0.16931658258401439,
+          "mesh_relative_change": 9.325873406851315e-15,
+          "coefficient_extrapolation_change": 9.402393956422377e-13,
+          "mesh_ratios": [
+            0.993442396953995,
+            0.9934423969541413,
+            0.9934423969541505
+          ],
+          "meshes": [
+            3000,
+            6000,
+            12000
+          ]
+        },
+        {
+          "D": 0.00075,
+          "epsilon": -0.1,
+          "xa": -0.9456492739235914,
+          "xs": -0.10103125788101082,
+          "b": 1.0466805318046022,
+          "barrier": 0.15766495734760558,
+          "scaled_top": 2.474960742880563,
+          "scaled_beyond": 4.927027375628797,
+          "ratio_beyond_to_twice_top": 0.9953748538844129,
+          "sqrtD_coefficient": -0.16888645728429544,
+          "predicted_coefficient": -0.1689219326945359,
+          "ratio_richardson": 0.9953748538844215,
+          "coefficient_richardson": -0.16888645728398327,
+          "mesh_relative_change": 2.5979218776228663e-14,
+          "coefficient_extrapolation_change": 3.7945077733605855e-12,
+          "mesh_ratios": [
+            0.995374853883972,
+            0.9953748538843871,
+            0.9953748538844129
+          ],
+          "meshes": [
+            3000,
+            6000,
+            12000
+          ]
+        },
+        {
+          "D": 0.000375,
+          "epsilon": -0.1,
+          "xa": -0.9456492739235914,
+          "xs": -0.10103125788101082,
+          "b": 1.0466805318046022,
+          "barrier": 0.15766495734760558,
+          "scaled_top": 2.469701408600709,
+          "scaled_beyond": 4.923262484768329,
+          "ratio_beyond_to_twice_top": 0.9967323312087687,
+          "sqrtD_coefficient": -0.16874169079147414,
+          "predicted_coefficient": -0.1689219326945359,
+          "ratio_richardson": 0.9967323312087931,
+          "coefficient_richardson": -0.16874169079021284,
+          "mesh_relative_change": 7.394085344003543e-14,
+          "coefficient_extrapolation_change": 1.5198625840533978e-11,
+          "mesh_ratios": [
+            0.9967323312075183,
+            0.9967323312086951,
+            0.9967323312087687
+          ],
+          "meshes": [
+            3000,
+            6000,
+            12000
+          ]
+        },
+        {
+          "D": 0.0001875,
+          "epsilon": -0.1,
+          "xa": -0.9456492739235914,
+          "xs": -0.10103125788101082,
+          "b": 1.0466805318046022,
+          "barrier": 0.15766495734760558,
+          "scaled_top": 2.46639171736613,
+          "scaled_beyond": 4.921387437535071,
+          "ratio_beyond_to_twice_top": 0.9976897430531922,
+          "sqrtD_coefficient": -0.1687173124532826,
+          "predicted_coefficient": -0.1689219326945359,
+          "ratio_richardson": 0.9976897430532617,
+          "coefficient_richardson": -0.16871731244820704,
+          "mesh_relative_change": 2.0894397323445446e-13,
+          "coefficient_extrapolation_change": 6.087428282562238e-11,
+          "mesh_ratios": [
+            0.9976897430496497,
+            0.9976897430529839,
+            0.9976897430531922
+          ],
+          "meshes": [
+            3000,
+            6000,
+            12000
+          ]
+        },
+        {
+          "D": 0.0001,
+          "epsilon": -0.1,
+          "xa": -0.9456492739235914,
+          "xs": -0.10103125788101082,
+          "b": 1.0466805318046022,
+          "barrier": 0.15766495734760558,
+          "scaled_top": 2.464415397301292,
+          "scaled_beyond": 4.920514089381221,
+          "ratio_beyond_to_twice_top": 0.9983126413610159,
+          "sqrtD_coefficient": -0.168735863898406,
+          "predicted_coefficient": -0.1689219326945359,
+          "ratio_richardson": 0.9983126413611944,
+          "coefficient_richardson": -0.16873586388056472,
+          "mesh_relative_change": 5.364597654988756e-13,
+          "coefficient_extrapolation_change": 2.142730437526552e-10,
+          "mesh_ratios": [
+            0.9983126413519104,
+            0.9983126413604805,
+            0.9983126413610159
+          ],
+          "meshes": [
+            3000,
+            6000,
+            12000
+          ]
+        },
+        {
+          "D": 5e-05,
+          "epsilon": -0.1,
+          "xa": -0.9456492739235914,
+          "xs": -0.10103125788101082,
+          "b": 1.0466805318046022,
+          "barrier": 0.15766495734760558,
+          "scaled_top": 2.462946993483421,
+          "scaled_beyond": 4.920015509572471,
+          "ratio_beyond_to_twice_top": 0.9988066171521506,
+          "sqrtD_coefficient": -0.1687698208532081,
+          "predicted_coefficient": -0.1689219326945359,
+          "ratio_richardson": 0.9988066171526558,
+          "coefficient_richardson": -0.16876982078175318,
+          "mesh_relative_change": 1.517674874662589e-12,
+          "coefficient_extrapolation_change": 8.580712295952698e-10,
+          "mesh_ratios": [
+            0.9988066171263688,
+            0.9988066171506347,
+            0.9988066171521506
+          ],
+          "meshes": [
+            3000,
+            6000,
+            12000
+          ]
+        }
+      ],
+      "fit_intercept": -0.16892296680566363,
+      "predicted": -0.1689219326945359,
+      "fits": {
+        "last4_degree2": -0.16892216964437304,
+        "last4_degree3": -0.16892170926958347,
+        "last5_degree2": -0.16892296680566363,
+        "last5_degree3": -0.168921380715979
+      },
+      "fit_degree_difference": 1.5860896846187078e-06,
+      "fit_points": 5
+    }
+  ],
+  "flat_lambda2_test": {
+    "computed": 0.5551651334099574,
+    "exact": 0.5551652475612764
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "green_arithmetic": "Machine parameters for float128\n---------------------------------------------------------------\nprecision =  18   resolution = 1.0000000000000000715e-18\nmachep =    -63   eps =        1.084202172485504434e-19\nnegep =     -64   epsneg =     5.42101086242752217e-20\nminexp = -16382   tiny =       3.3621031431120935063e-4932\nmaxexp =  16384   max =        1.189731495357231765e+4932\nnexp =       15   min =        -max\nsmallest_normal = 3.3621031431120935063e-4932   smallest_subnormal = 4e-4951\n---------------------------------------------------------------\n",
+    "grid_construction": "endpoints, arange and step evaluated in requested dtype",
+    "longdouble_eps": 1.0842021724855044e-19,
+    "float64_eps": 2.220446049250313e-16,
+    "optimization_level": 1,
+    "debug_checks_enabled": false,
+    "platform": "macOS-15.7.9-x86_64-i386-64bit",
+    "machine": "x86_64"
+  },
+  "rows": [
+    {
+      "sturm_lambda1_check": {
+        "meshes": [
+          3000,
+          6000
+        ],
+        "values": [
+          0.033544948935684715,
+          0.03354520269198247
+        ],
+        "extrapolated": 0.03354528727741505,
+        "relative_error": 9.168280579174848e-10,
+        "raw_relative_errors": [
+          1.0087034953198959e-05,
+          2.5224463592321555e-06
+        ]
+      },
+      "float64_comparison": {
+        "lambda_relative_difference": 2.220446049250313e-15,
+        "correction_difference": 2.220446049250313e-16
+      },
+      "lambda2_mesh_relative_change": 1.2464179088844674e-07,
+      "lambda2_meshes": [
+        1500,
+        3000,
+        6000,
+        12000
+      ],
+      "lambda2_order_ratio": 4.00002606429192,
+      "lambda2_extrapolations": [
+        1.6802637673657916,
+        1.6802637673585157,
+        1.6802637674456757
+      ],
+      "lambda2_extrapolation_relative_change": 5.187295037956119e-11,
+      "nodeless_residual_ratio": 86553689423.73154,
+      "D": 0.1,
+      "b": 0.0,
+      "lambda_green_extrapolated": 0.03354528730817031,
+      "lambda_shooting": 0.03354528730817057,
+      "lambda2": 1.6802637674456757,
+      "lambda2_mesh_values": [
+        1.6802593008688405,
+        1.680262650741554,
+        1.6802634882042753,
+        1.6802636976353256
+      ],
+      "spectral_ratio": 50.08941351461997,
+      "mfpt_extrapolated": 30.82130247251978,
+      "lambda_tau": 1.033909446652696,
+      "correction": 0.03390944665269623,
+      "correction_over_lambda": 1.0108557527375008,
+      "lambda_over_kramers": 0.9078259556289883,
+      "extrapolated_method_relative_difference": 7.771561172376096e-15,
+      "shooting_refinement_relative_change": 2.6645352591003757e-14,
+      "shooting_residual": 4.513587854165779e-15,
+      "shooting_minimum_interior": 0.0003906676813161917,
+      "green_mesh_results": [
+        {
+          "lambda": 0.033545295916275975,
+          "mfpt": 30.82129876882448,
+          "lambda_tau": 1.0339095877241695,
+          "correction": 0.033909587724169625,
+          "iterations": 9,
+          "residual": 3.79552075532863e-15
+        },
+        {
+          "lambda": 0.03354528946019767,
+          "mfpt": 30.821301546594484,
+          "lambda_tau": 1.0339094819205503,
+          "correction": 0.033909481920550225,
+          "iterations": 9,
+          "residual": 3.7953039148941325e-15
+        },
+        {
+          "lambda": 0.03354528784617715,
+          "mfpt": 30.821302241038456,
+          "lambda_tau": 1.0339094554696597,
+          "correction": 0.03390945546965973,
+          "iterations": 9,
+          "residual": 3.794436553156144e-15
+        }
+      ]
+    },
+    {
+      "sturm_lambda1_check": {
+        "meshes": [
+          3000,
+          6000
+        ],
+        "values": [
+          0.015858318874904853,
+          0.015858852828444014
+        ],
+        "extrapolated": 0.01585903081295707,
+        "relative_error": 3.8808841695825436e-09,
+        "raw_relative_errors": [
+          4.48955301817211e-05,
+          1.1226793208640728e-05
+        ]
+      },
+      "float64_comparison": {
+        "lambda_relative_difference": 2.220446049250313e-16,
+        "correction_difference": 7.28583859910259e-16
+      },
+      "lambda2_mesh_relative_change": 7.390607481561062e-08,
+      "lambda2_meshes": [
+        1500,
+        3000,
+        6000,
+        12000
+      ],
+      "lambda2_order_ratio": 4.0011595577613175,
+      "lambda2_extrapolations": [
+        0.7962516944280082,
+        0.7962516943372103,
+        0.796251694497092
+      ],
+      "lambda2_extrapolation_relative_change": 2.0079293783226149e-10,
+      "nodeless_residual_ratio": 3784469028.5004444,
+      "D": 0.1,
+      "b": 1.0,
+      "lambda_green_extrapolated": 0.015859030874504132,
+      "lambda_shooting": 0.015859030874504368,
+      "lambda2": 0.796251694497092,
+      "lambda2_mesh_values": [
+        0.7962504412025169,
+        0.7962513811216354,
+        0.7962516160333166,
+        0.7962516748811481
+      ],
+      "spectral_ratio": 50.20809283984628,
+      "mfpt_extrapolated": 66.26862636462657,
+      "lambda_tau": 1.0509561915275913,
+      "correction": 0.05095619152759148,
+      "correction_over_lambda": 3.2130709581700554,
+      "lambda_over_kramers": 0.8583763034570727,
+      "extrapolated_method_relative_difference": 1.4876988529977098e-14,
+      "shooting_refinement_relative_change": 1.5354384430565915e-13,
+      "shooting_residual": 6.512243408375237e-15,
+      "shooting_minimum_interior": 2.4645383485052258e-05,
+      "green_mesh_results": [
+        {
+          "lambda": 0.015859035012397937,
+          "mfpt": 66.26862636460936,
+          "lambda_tau": 1.0509564657398567,
+          "correction": 0.05095646573985669,
+          "iterations": 9,
+          "residual": 5.229107077897588e-15
+        },
+        {
+          "lambda": 0.015859031908978496,
+          "mfpt": 66.26862636462519,
+          "lambda_tau": 1.0509562600807645,
+          "correction": 0.050956260080764475,
+          "iterations": 9,
+          "residual": 5.227426564530235e-15
+        },
+        {
+          "lambda": 0.015859031133122724,
+          "mfpt": 66.26862636462623,
+          "lambda_tau": 1.0509562086658848,
+          "correction": 0.05095620866588473,
+          "iterations": 9,
+          "residual": 5.23192600354605e-15
+        }
+      ]
+    },
+    {
+      "sturm_lambda1_check": {
+        "meshes": [
+          3000,
+          6000
+        ],
+        "values": [
+          0.002775557004440543,
+          0.002775994653404723
+        ],
+        "extrapolated": 0.002776140536392783,
+        "relative_error": 3.608604859373088e-08,
+        "raw_relative_errors": [
+          0.00021023147188470315,
+          5.258493250759333e-05
+        ]
+      },
+      "float64_comparison": {
+        "lambda_relative_difference": 2.4424906541753444e-15,
+        "correction_difference": 5.9891328008099265e-15
+      },
+      "lambda2_mesh_relative_change": 1.2300121499109196e-07,
+      "lambda2_meshes": [
+        1500,
+        3000,
+        6000,
+        12000
+      ],
+      "lambda2_order_ratio": 4.000005631772206,
+      "lambda2_extrapolations": [
+        1.3141553186735753,
+        1.3141553186723627,
+        1.314155318871239
+      ],
+      "lambda2_extrapolation_relative_change": 1.5133383435284031e-10,
+      "nodeless_residual_ratio": 25197425077.043945,
+      "D": 0.05,
+      "b": 0.0,
+      "lambda_green_extrapolated": 0.002776140636572729,
+      "lambda_shooting": 0.0027761406365729665,
+      "lambda2": 1.314155318871239,
+      "lambda2_mesh_values": [
+        1.3141518734736906,
+        1.3141544573736041,
+        1.314155103347673,
+        1.3141552649903474
+      ],
+      "spectral_ratio": 473.3749081579754,
+      "mfpt_extrapolated": 361.9037595009236,
+      "lambda_tau": 1.004695733278958,
+      "correction": 0.004695733278957847,
+      "correction_over_lambda": 1.6914608781329399,
+      "lambda_over_kramers": 0.9152689884493874,
+      "extrapolated_method_relative_difference": 8.570921750106208e-14,
+      "shooting_refinement_relative_change": 9.172662629453043e-13,
+      "shooting_residual": 2.2521914888606887e-14,
+      "shooting_minimum_interior": 0.0005674942629972326,
+      "green_mesh_results": [
+        {
+          "lambda": 0.0027761408616610163,
+          "mfpt": 361.9037446861568,
+          "lambda_tau": 1.004695773611376,
+          "correction": 0.0046957736113758634,
+          "iterations": 6,
+          "residual": 1.1817261579005756e-15
+        },
+        {
+          "lambda": 0.002776140692844872,
+          "mfpt": 361.9037557972236,
+          "lambda_tau": 1.0046957433620658,
+          "correction": 0.004695743362065733,
+          "iterations": 6,
+          "residual": 1.1818345781178241e-15
+        },
+        {
+          "lambda": 0.0027761406506407646,
+          "mfpt": 361.9037585749986,
+          "lambda_tau": 1.0046957357997348,
+          "correction": 0.004695735799734819,
+          "iterations": 6,
+          "residual": 1.1797745939901016e-15
+        }
+      ]
+    },
+    {
+      "sturm_lambda1_check": {
+        "meshes": [
+          3000,
+          6000
+        ],
+        "values": [
+          0.0013778810026110477,
+          0.0013788609357447967
+        ],
+        "extrapolated": 0.0013791875801227131,
+        "relative_error": 3.87611898133855e-09,
+        "raw_relative_errors": [
+          0.0009473491421075897,
+          0.00023683437843768917
+        ]
+      },
+      "float64_comparison": {
+        "lambda_relative_difference": 2.6645352591003757e-15,
+        "correction_difference": -3.4165378859363216e-15
+      },
+      "lambda2_mesh_relative_change": 5.074730147214268e-08,
+      "lambda2_meshes": [
+        1500,
+        3000,
+        6000,
+        12000
+      ],
+      "lambda2_order_ratio": 4.000746711885415,
+      "lambda2_extrapolations": [
+        0.7782463198413438,
+        0.7782463198018945,
+        0.7782463196296968
+      ],
+      "lambda2_extrapolation_relative_change": 2.2126378507181244e-10,
+      "nodeless_residual_ratio": 102800525.97847056,
+      "D": 0.05,
+      "b": 1.0,
+      "lambda_green_extrapolated": 0.001379187574776818,
+      "lambda_shooting": 0.0013791875747772744,
+      "lambda2": 0.7782463196296968,
+      "lambda2_mesh_values": [
+        0.7782454743918947,
+        0.7782461084789816,
+        0.7782462669711663,
+        0.7782463064650642
+      ],
+      "spectral_ratio": 564.2788072214424,
+      "mfpt_extrapolated": 729.6706919423235,
+      "lambda_tau": 1.0063527520056559,
+      "correction": 0.006352752005655801,
+      "correction_over_lambda": 4.606155190082692,
+      "lambda_over_kramers": 0.9094118646714833,
+      "extrapolated_method_relative_difference": 3.3084646133829665e-13,
+      "shooting_refinement_relative_change": 4.603206704700824e-12,
+      "shooting_residual": 2.795995704250485e-14,
+      "shooting_minimum_interior": 2.874298290304941e-06,
+      "green_mesh_results": [
+        {
+          "lambda": 0.001379187699035504,
+          "mfpt": 729.6706919422783,
+          "lambda_tau": 1.0063528426735149,
+          "correction": 0.006352842673514898,
+          "iterations": 6,
+          "residual": 1.1527779598952126e-15
+        },
+        {
+          "lambda": 0.0013791876058415736,
+          "mfpt": 729.67069194232,
+          "lambda_tau": 1.0063527746726928,
+          "correction": 0.006352774672692715,
+          "iterations": 6,
+          "residual": 1.1502300847898717e-15
+        },
+        {
+          "lambda": 0.001379187582543007,
+          "mfpt": 729.6706919423226,
+          "lambda_tau": 1.006352757672415,
+          "correction": 0.00635275767241503,
+          "iterations": 6,
+          "residual": 1.150501135332993e-15
+        }
+      ]
+    },
+    {
+      "sturm_lambda1_check": null,
+      "float64_comparison": {
+        "lambda_relative_difference": 3.1086244689504383e-15,
+        "correction_difference": 1.795547217853244e-15
+      },
+      "lambda2_mesh_relative_change": 1.4024408523383158e-07,
+      "lambda2_meshes": [
+        1500,
+        3000,
+        6000,
+        12000
+      ],
+      "lambda2_order_ratio": 4.000153089290339,
+      "lambda2_extrapolations": [
+        1.454526838609335,
+        1.4545268385676877,
+        1.454526838507017
+      ],
+      "lambda2_extrapolation_relative_change": 4.1711745168981906e-11,
+      "nodeless_residual_ratio": 221743157868.68533,
+      "D": 0.025,
+      "b": 0.0,
+      "lambda_green_extrapolated": 1.9589272999730442e-05,
+      "lambda_shooting": 1.9589272999768765e-05,
+      "lambda2": 1.454526838507017,
+      "lambda2_mesh_values": [
+        1.4545224857120616,
+        1.4545257503850166,
+        1.45452656652202,
+        1.4545267705107676
+      ],
+      "spectral_ratio": 74251.19035949072,
+      "mfpt_extrapolated": 51050.70250860002,
+      "lambda_tau": 1.0000461482689895,
+      "correction": 4.614826898974531e-05,
+      "correction_over_lambda": 2.355792835720873,
+      "lambda_over_kramers": 0.9585130113278968,
+      "extrapolated_method_relative_difference": 1.956435013994451e-12,
+      "shooting_refinement_relative_change": 2.926836550898315e-11,
+      "shooting_residual": 3.713284020545604e-15,
+      "shooting_minimum_interior": 0.0008233953247791105,
+      "green_mesh_results": [
+        {
+          "lambda": 1.9589273044990262e-05,
+          "mfpt": 51050.70244934117,
+          "lambda_tau": 1.0000461494186974,
+          "correction": 4.614941869740346e-05,
+          "iterations": 4,
+          "residual": 1.734723475976807e-18
+        },
+        {
+          "lambda": 1.9589273011045444e-05,
+          "mfpt": 51050.70249378524,
+          "lambda_tau": 1.0000461485564176,
+          "correction": 4.614855641751859e-05,
+          "iterations": 4,
+          "residual": 1.1384122811097797e-18
+        },
+        {
+          "lambda": 1.9589273002559193e-05,
+          "mfpt": 51050.702504896326,
+          "lambda_tau": 1.0000461483408467,
+          "correction": 4.6148340846688635e-05,
+          "iterations": 4,
+          "residual": 1.0299920638612292e-18
+        }
+      ]
+    },
+    {
+      "sturm_lambda1_check": null,
+      "float64_comparison": {
+        "lambda_relative_difference": 5.551115123125783e-16,
+        "correction_difference": -3.959072653048068e-15
+      },
+      "lambda2_mesh_relative_change": 7.40667471799128e-08,
+      "lambda2_meshes": [
+        1500,
+        3000,
+        6000,
+        12000
+      ],
+      "lambda2_order_ratio": 4.000039151351892,
+      "lambda2_extrapolations": [
+        0.901995186761629,
+        0.9019951867581426,
+        0.9019951867860717
+      ],
+      "lambda2_extrapolation_relative_change": 3.0963676067585766e-11,
+      "nodeless_residual_ratio": 13904594.447797863,
+      "D": 0.025,
+      "b": 1.0,
+      "lambda_green_extrapolated": 9.794076637160014e-06,
+      "lambda_shooting": 9.794076637256865e-06,
+      "lambda2": 0.9019951867860717,
+      "lambda2_mesh_values": [
+        0.9019937619605685,
+        0.9019948305613639,
+        0.9019950977089479,
+        0.9019951645167907
+      ],
+      "spectral_ratio": 92095.9902808789,
+      "mfpt_extrapolated": 102108.36545716984,
+      "lambda_tau": 1.0000571565826637,
+      "correction": 5.7156582663739495e-05,
+      "correction_over_lambda": 5.835831674716523,
+      "lambda_over_kramers": 0.9584582225986259,
+      "extrapolated_method_relative_difference": 9.88875648033627e-12,
+      "shooting_refinement_relative_change": 1.4788970048584815e-10,
+      "shooting_residual": 2.0163887812215454e-15,
+      "shooting_minimum_interior": 2.8037068251975e-08,
+      "green_mesh_results": [
+        {
+          "lambda": 9.794076662614165e-06,
+          "mfpt": 102108.36545716971,
+          "lambda_tau": 1.0000571591817442,
+          "correction": 5.715918174429538e-05,
+          "iterations": 4,
+          "residual": 8.673617379884035e-19
+        },
+        {
+          "lambda": 9.794076643523606e-06,
+          "mfpt": 102108.36545716983,
+          "lambda_tau": 1.0000571572324397,
+          "correction": 5.7157232439654284e-05,
+          "iterations": 4,
+          "residual": 1.5178830414797062e-18
+        },
+        {
+          "lambda": 9.794076638750913e-06,
+          "mfpt": 102108.36545716984,
+          "lambda_tau": 1.0000571567451078,
+          "correction": 5.7156745107718194e-05,
+          "iterations": 4,
+          "residual": 1.4094628242311558e-18
+        }
+      ]
+    },
+    {
+      "sturm_lambda1_check": null,
+      "float64_comparison": {
+        "lambda_relative_difference": 4.218847493575595e-15,
+        "correction_difference": -2.1112668904810228e-15
+      },
+      "lambda2_mesh_relative_change": 5.00505312528432e-07,
+      "lambda2_meshes": [
+        1500,
+        3000,
+        6000,
+        12000
+      ],
+      "lambda2_order_ratio": 4.001712038816593,
+      "lambda2_extrapolations": [
+        1.816020480866636,
+        1.8160204787915102,
+        1.816020478615826
+      ],
+      "lambda2_extrapolation_relative_change": 9.674128165215734e-11,
+      "nodeless_residual_ratio": 253792836485.03305,
+      "D": 0.0125,
+      "b": 0.0,
+      "lambda_green_extrapolated": 9.096514249313016e-10,
+      "lambda_shooting": 9.096514249881193e-10,
+      "lambda2": 1.816020478615826,
+      "lambda2_mesh_values": [
+        1.816001079306318,
+        1.8160156304765565,
+        1.8160192667127717,
+        1.8160201756400625
+      ],
+      "spectral_ratio": 1996391616.4403028,
+      "mfpt_extrapolated": 1099322196.6865907,
+      "lambda_tau": 1.000000002674566,
+      "correction": 2.674565889470374e-09,
+      "correction_over_lambda": 2.9402096409318124,
+      "lambda_over_kramers": 0.9803914544509407,
+      "extrapolated_method_relative_difference": 6.246092532080638e-11,
+      "shooting_refinement_relative_change": 9.330728412138e-10,
+      "shooting_residual": 4.640385298237959e-15,
+      "shooting_minimum_interior": 0.0011776965472232576,
+      "green_mesh_results": [
+        {
+          "lambda": 9.096514249316935e-10,
+          "mfpt": 1099322196.6863537,
+          "lambda_tau": 1.000000002674781,
+          "correction": 2.6747810543065534e-09,
+          "iterations": 3,
+          "residual": 0.0
+        },
+        {
+          "lambda": 9.096514249313995e-10,
+          "mfpt": 1099322196.6865315,
+          "lambda_tau": 1.0000000026746196,
+          "correction": 2.6746196820888815e-09,
+          "iterations": 3,
+          "residual": 0.0
+        },
+        {
+          "lambda": 9.096514249313261e-10,
+          "mfpt": 1099322196.686576,
+          "lambda_tau": 1.0000000026745794,
+          "correction": 2.6745793376250007e-09,
+          "iterations": 3,
+          "residual": 0.0
+        }
+      ]
+    },
+    {
+      "sturm_lambda1_check": null,
+      "float64_comparison": {
+        "lambda_relative_difference": 3.9968028886505635e-15,
+        "correction_difference": 3.1023360963500224e-15
+      },
+      "lambda2_mesh_relative_change": 1.930878144040804e-07,
+      "lambda2_meshes": [
+        1500,
+        3000,
+        6000,
+        12000
+      ],
+      "lambda2_order_ratio": 4.000019800779598,
+      "lambda2_extrapolations": [
+        0.958972442541627,
+        0.9589724425367384,
+        0.9589724425385953
+      ],
+      "lambda2_extrapolation_relative_change": 1.936228954946273e-12,
+      "nodeless_residual_ratio": 193.48123886138654,
+      "D": 0.0125,
+      "b": 1.0,
+      "lambda_green_extrapolated": 4.548257110263232e-10,
+      "lambda_shooting": 4.5482571116986684e-10,
+      "lambda2": 0.9589724425385953,
+      "lambda2_mesh_values": [
+        0.9589684923470827,
+        0.9589714549929909,
+        0.9589721956508015,
+        0.9589723808166468
+      ],
+      "spectral_ratio": 2108439385.220011,
+      "mfpt_extrapolated": 2198644401.408289,
+      "lambda_tau": 1.0000000031645697,
+      "correction": 3.1645696320937535e-09,
+      "correction_over_lambda": 6.9577632824512925,
+      "lambda_over_kramers": 0.9803914513484236,
+      "extrapolated_method_relative_difference": 3.156015448979588e-10,
+      "shooting_refinement_relative_change": 4.704702072366729e-09,
+      "shooting_residual": 9.458396304999277e-15,
+      "shooting_minimum_interior": 1.830022234733221e-12,
+      "green_mesh_results": [
+        {
+          "lambda": 4.548257110265436e-10,
+          "mfpt": 2198644401.408289,
+          "lambda_tau": 1.0000000031650542,
+          "correction": 3.1650542489615116e-09,
+          "iterations": 3,
+          "residual": 0.0
+        },
+        {
+          "lambda": 4.5482571102637825e-10,
+          "mfpt": 2198644401.408289,
+          "lambda_tau": 1.0000000031646907,
+          "correction": 3.164690790674607e-09,
+          "iterations": 3,
+          "residual": 5.048709793414476e-29
+        },
+        {
+          "lambda": 4.5482571102633695e-10,
+          "mfpt": 2198644401.408289,
+          "lambda_tau": 1.0000000031646,
+          "correction": 3.164599921738967e-09,
+          "iterations": 3,
+          "residual": 2.524354896707238e-29
+        }
+      ]
+    }
+  ],
+  "small_noise": [
+    {
+      "D": 0.009,
+      "b": 0.0,
+      "ratio": 1.0141256715904943,
+      "coefficient": 1.5695190656104747,
+      "mesh_relative_change": 0.0
+    },
+    {
+      "D": 0.009,
+      "b": 1.0,
+      "ratio": 1.0141256715921543,
+      "coefficient": 1.5695190657949196,
+      "mesh_relative_change": 0.0
+    },
+    {
+      "D": 0.0063,
+      "b": 0.0,
+      "ratio": 1.0097488091321865,
+      "coefficient": 1.5474300209819767,
+      "mesh_relative_change": 0.0
+    },
+    {
+      "D": 0.0063,
+      "b": 1.0,
+      "ratio": 1.0097488091321867,
+      "coefficient": 1.547430020982012,
+      "mesh_relative_change": 0.0
+    },
+    {
+      "D": 0.0044,
+      "b": 0.0,
+      "ratio": 1.006743258263669,
+      "coefficient": 1.5325586962884228,
+      "mesh_relative_change": 0.0
+    },
+    {
+      "D": 0.0044,
+      "b": 1.0,
+      "ratio": 1.006743258263669,
+      "coefficient": 1.5325586962884228,
+      "mesh_relative_change": 0.0
+    },
+    {
+      "D": 0.003,
+      "b": 0.0,
+      "ratio": 1.0045657802256658,
+      "coefficient": 1.5219267418885944,
+      "mesh_relative_change": 0.0
+    },
+    {
+      "D": 0.003,
+      "b": 1.0,
+      "ratio": 1.0045657802256658,
+      "coefficient": 1.5219267418885944,
+      "mesh_relative_change": 0.0
+    }
+  ],
+  "coefficient_fits": {
+    "0.0": {
+      "quadratic_intercept": 1.5001600286464374,
+      "expected": 1.5
+    },
+    "1.0": {
+      "quadratic_intercept": 1.5001600288421237,
+      "expected": 1.5
+    }
+  },
+  "scope": "First two escape eigenvalues; not full spectrum. Cross-method root bracket uses Green estimate."
+}

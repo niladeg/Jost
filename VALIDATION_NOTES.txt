@@ -1,0 +1,22 @@
+NUMERICAL CONVENTIONS AND VALIDATION DETAILS
+
+1. Bound states
+Scattering units are hbar=1 and 2m=1. The delta well is represented by -g/h at a grid node on [-60,60], with h=0.02 in the reference table. Its infinite-grid discrete energy is 2[1-sqrt(1+(gh/2)^2)]/h^2. Agreement with this formula explains the leading grid error rather than establishing new physics. The g=4 meshes h=0.04,0.02,0.01 test refinement.
+Square-well potentials use cell averages at interfaces, domain half-length 120, and h=0.00125. The shallow-state convergence table varies both mesh and domain. Root energies and finite-difference energies are distinct quantities; the 1e-4 acceptance tolerance is not the accuracy of every printed digit.
+
+2. Resonance checks
+Four double-delta poles use g=8,a=1. The high-precision pole, matching-matrix system, parity equations, and scalar transmission formula express the same boundary problem. Flux conservation checks the real-axis implementation. Complete half-height crossings determine energy FWHM using k_right^2-k_left^2, not a linearized conversion. Strong-barrier results vary g=8,16,32,64,128 with a=1. No independent time-domain or complex-scaled calculation is included.
+
+3. Symmetric stochastic problem
+V=(x^2-1)^2/4, reflecting r=-2, initial x=-1, and absorption b=0 or b=1. Noise is sqrt(2D)dW. Principal Green calculations use 1500,3000,6000 intervals and Q_R=(4Q_6000-Q_3000)/3. The directly scaled lambda*tau product avoids separately rounded large and small exponential factors. Iteration residual below 1e-11 assesses the discretized eigenvector, not continuum quadrature error.
+Backward shooting uses RK4 on 6000 and 12000 intervals, bracketed secant refinement with midpoint fallback, and a bracket +/-10% around the Green estimate. The endpoint residual must be below 1e-10; mesh change below 1e-8. Sampled minimum interior f must exceed 100 times max(abs(f(b)), float64 epsilon). This is not a rigorous exclusion of zeros between mesh points. For D>=0.025 the cross-method tolerance after extrapolation is 1e-10; at D=0.0125 it is 1e-8 because shooting becomes sensitive. The Green estimate is the reported rate.
+
+4. Second mode and Robin condition
+The symmetric tridiagonal discretization has interior diagonal 2D/h^2+U, U=V'^2/(4D)-V''/2, first-node Robin addition -V'(r)/h, and off-diagonal -D/h^2 except -sqrt(2)D/h^2 at the first link. Sturm counts locate eigenvalues. Lambda2 meshes are 1500,3000,6000,12000. Raw final-pair tolerance is 5e-6; successive Richardson extrapolations must differ by less than 1e-8. A flat test is supplemented by a linear-potential test with slope -0.2 and D=0.1, so the Robin term is nonzero. Moderate-noise lambda1 comparisons test the nonconstant transformed potential.
+
+5. Precision
+Grid endpoints, steps, and arange values are computed in the requested dtype, rather than casting an already constructed float64 grid. The actual epsilon is recorded. A float64 principal-rate comparison must agree within 1e-10. Very small lambda*tau-1 values need separate precision assessment. All validations use explicit exceptions; the reference escape run records optimization_level=1.
+
+6. Asymptotic coefficients
+Symmetric small-noise MFPTs at D=0.009,0.0063,0.0044,0.003 test (tau/T_K-1)/D -> 3/2. The first local Laplace coefficient at the minimum is 5 V_third^2/(24 V''^3)-V_third'/(8 V''^2)=3/4; the saddle contributes another 3/4. Symmetry suppresses the odd half-saddle term but does not make the complete finite-noise MFPT ratio exactly two.
+Tilted potentials V_eta=(x^2-1)^2/4+eta*x use eta=+/-0.1, reflection -2, initial left minimum, and absorption either at the intervening saddle or right minimum. Stationary roots are Newton-refined in longdouble. Seven D values range from 0.003 to 0.00005. Segmented, logarithmically scaled quadrature uses 3000,6000,12000 intervals. For R=tau_right/(2 tau_saddle), (R-1)/sqrt(D) -> C_eta=V_third(x_s)*sqrt(2)/(3 sqrt(pi) [-V''(x_s)]^(3/2)). Fits of degree 2 and 3 in sqrt(D) use the last four and five points; all intercepts must agree with C_eta within 1e-5, with degree spread below 1e-5. These are convergence checks, not statistical confidence intervals or a proof of uniform error bounds.

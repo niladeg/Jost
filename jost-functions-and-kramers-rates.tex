@@ -1,0 +1,384 @@
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[margin=0.75in,columnsep=0.25in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[superscript]{cite}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thetable}{\Roman{table}}
+\title{Jost functions and Kramers rates: Connecting scattering resonances and stochastic escape}
+\author{Konstantin Gedalin\\Scifold Ltd}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+Exponential decay appears in both quantum resonances and diffusion out of a
+potential well, but the associated eigenvalue problems are different. We
+connect the two descriptions through one-dimensional examples that make the
+boundary conditions explicit. Jost matching produces complex scattering
+poles, whereas a similarity transformation maps killed diffusion to a
+self-adjoint operator with real escape eigenvalues. Reproducible calculations
+compare the principal escape rate with inverse mean first-passage times,
+and resolve its separation from the next mode. Absorption at a barrier top
+and absorption beyond it differ by a factor of two at leading order; a
+tilted quartic exposes a square-root-noise correction hidden by symmetry.
+Four figures and accompanying numerical benchmarks show how to distinguish
+operator identities, asymptotic approximations, and discretization errors.
+The examples are intended for advanced undergraduate and graduate instruction
+in quantum mechanics, statistical physics, and computational physics.
+\end{abstract}
+
+\section{Why compare two descriptions of decay?}
+A resonance lifetime and a mean escape time both describe how long a system
+remains in a region. It is tempting to identify them when both calculations
+lead to a Schr\"odinger-like equation. The missing information is the
+boundary condition: outgoing waves and absorption are different conditions
+on different time-evolution problems. This distinction can be explored with
+ordinary differential equations and elementary numerical methods.
+
+Jost solutions provide the standard scattering construction.\cite{Newton1982}
+Sprung, Wu, and Martorell illustrate bound states and resonances using the
+square well.\cite{Sprung1996} For diffusion, the relation between spectra
+and activated escape is part of Kramers theory.\cite{Kramers1940,Hanggi1990,Risken1996}
+Zhan and Shizgal compute bistable Fokker--Planck spectra using a
+pseudospectral method and compare their low-noise behavior with Kramers
+predictions.\cite{Zhan2019} Here we use a specified reflecting--absorbing
+interval to connect the escape spectrum directly to a first-passage
+observable; our calculations do not benchmark the efficiency of their method.
+
+The underlying operator connection is established, not a new equivalence.
+Witten's deformation and its semiclassical analysis supply a framework for
+small eigenvalues.\cite{Witten1982,HelfferSjostrand1985,HelfferKleinNier2004}
+Boundary realizations and potential-theoretic approaches quantify the
+connection with metastable exit times.\cite{HelfferNier2006,Bovier2004,Bovier2005}
+Recent work treats boundary saddles explicitly.\cite{Lelievre2025}
+Our aim is to make this distinction calculable: identify a pole, derive an
+escape boundary problem, and test when a rate is the inverse of a mean time.
+The numerical supplement supplies full meshes, tolerances, and reference data.
+
+\section{Outgoing waves and Jost zeros}
+Use $\hbar=2m=1$ in the scattering problem, and denote its potential by
+$V_q$, to distinguish it from the diffusion landscape below. Then
+\begin{equation}
+-\psi''+V_q\psi=k^2\psi,\qquad E=k^2.
+\end{equation}
+For a compactly supported real potential, the right Jost solution equals
+$e^{ikx}$ to the right and has the left-hand expansion
+\begin{equation}
+f(k,x)=F(k)e^{ikx}+G(k)e^{-ikx}.
+\end{equation}
+Comparison with unit-amplitude incidence gives $F=1/t$ and $G=r/t$.
+At $k=i\kappa$, $\kappa>0$, a zero of $F$ eliminates the exponentially
+growing term on the left and yields a bound state. A zero at
+$k=k_r-i\gamma$, with $k_r,\gamma>0$, instead imposes outgoing waves
+on both sides. The resulting resonance energy obeys
+\begin{equation}\label{eq:width}
+E=k_r^2-\gamma^2-i\Gamma/2,\qquad \Gamma=4k_r\gamma.
+\end{equation}
+Its temporal amplitude is $e^{-iE_rt}e^{-\Gamma t/2}$; the squared
+amplitude decays as $e^{-\Gamma t}$. This is a resonance description of
+local survival, not loss of total probability in a closed quantum system.
+
+Two elementary bound-state checks are useful before computing complex
+poles. For $V_q=-g\delta(x)$, continuity and the derivative jump give
+\begin{equation}
+F(k)=1-\frac{ig}{2k},\qquad \kappa=g/2,\qquad E=-g^2/4.
+\end{equation}
+For the square well $V_q=-V_0$ on $|x|<a$, put
+$q=\sqrt{V_0-\kappa^2}$. Direct matching factorizes the bound-state
+condition as
+\begin{equation}\label{eq:well}
+\begin{aligned}
+F(i\kappa)&=\frac{e^{-2\kappa a}}{\kappa q}(\kappa\cos qa-q\sin qa)\\
+&\quad\times(\kappa\sin qa+q\cos qa).
+\end{aligned}
+\end{equation}
+The two factors select even and odd states. They are preferable to tangent
+or cotangent equations in root finding because they have no trigonometric poles.
+The numerical tests of these examples are supplementary checks of analytic
+formulas, not independent numerical integrations of Jost solutions.
+
+For the double barrier $V_q=g[\delta(x-a)+\delta(x+a)]$, matching gives
+\begin{equation}\label{eq:transmission}
+t(k)=\frac{(2ik)^2}{(2ik-g)^2-g^2e^{4ika}},
+\end{equation}
+with nonzero pole conditions $2ik-g=\pm g e^{2ika}$. Figure~\ref{fig:scattering}
+shows four poles for $g=8$, $a=1$ and the corresponding transmission peaks.
+The full width at half maximum in energy is $k_+^2-k_-^2$, which need not
+equal $\Gamma$ for a broad resonance. For the fourth peak these widths are
+$7.224156$ and $6.276704$, respectively. Both half-height crossings must be
+found; terminating the scan at $k=6$ misses the right crossing at $6.135512$.
+For fixed $a=1$, the strong-barrier limit is
+$g^2\Gamma_1\to\pi^3/2$. This algebraic limit should not be confused with
+exponential suppression through a smooth finite-width semiclassical barrier.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=\linewidth]{figures/scattering.pdf}
+\caption{Double-delta scattering, $g=8$, $a=1$. (a) The four computed
+outgoing poles; labels order the resonances. (b) Transmission from
+Eq.~(\ref{eq:transmission}); markers identify complete half-height crossings.
+These are algebraic matching calculations, not time-domain decay simulations.}
+\label{fig:scattering}
+\end{figure}
+
+\section{Diffusion: the same operator form, different boundaries}
+Consider overdamped motion with mobility set to one,
+\begin{equation}
+\begin{gathered}
+dX_t=-V'(X_t)\,dt+\sqrt{2D}\,dW_t,\\
+\partial_t p=Lp=\partial_x(V'p)+Dp''.
+\end{gathered}
+\end{equation}
+Here $D>0$ is constant and $V$ is a smooth drift potential. Substitution
+$p=e^{-V/(2D)}u$ gives $\partial_tu=-Hu$, where
+\begin{equation}\label{eq:H}
+\begin{gathered}
+H=-D\partial_x^2+\frac{V'^2}{4D}-\frac{V''}{2}=A^\dagger A,\\
+A=\sqrt D\partial_x+\frac{V'}{2\sqrt D}.
+\end{gathered}
+\end{equation}
+This factorization is formal until boundary conditions specify the operator
+domain. On $[r,b]$, reflection at $r$ means zero current
+$J=-V'p-Dp'$, while absorption means $p(b)=0$. They transform to
+\begin{equation}\label{eq:bc}
+Du'(r)+\tfrac12V'(r)u(r)=0,\qquad u(b)=0.
+\end{equation}
+The resulting self-adjoint problem has discrete positive eigenvalues
+$0<\lambda_1<\lambda_2<\cdots$. In Witten notation, with $f=V/2$ and
+$h=D$, the zero-form operator is $\Delta^{(0)}_{f,h}=DH$; this fixes the
+normalization when consulting the semiclassical literature.
+
+A shooting determinant makes the matching explicit. Solve $Hu_\lambda=
+\lambda u_\lambda$ from $u_\lambda(r)=1$ and
+$u'_\lambda(r)=-V'(r)/(2D)$, and define
+\begin{equation}
+F_{\rm esc}(\lambda)=u_\lambda(b).
+\end{equation}
+Its zeros are the escape eigenvalues. This is a standard boundary
+determinant, not an outgoing Jost function. In particular, a quartic $V$
+produces a transformed potential growing as $x^6$, with no free-wave
+asymptotics. The real eigenvalues of this self-adjoint realization must be
+distinguished from complex poles of an outgoing continuation.
+
+Diffusion evolves by $e^{-Ht}$; quantum mechanics evolves by
+$e^{-iHt/\hbar}$. Restoring $\hbar$, an exactly exponential resonance
+survival has lifetime $\hbar/\Gamma$, whereas a diffusion started in its
+quasi-stationary distribution has mean lifetime $1/\lambda_1$. For a
+specified initial position, the exact relation is instead
+\begin{equation}\label{eq:survival}
+\mathbb E_x T=\int_0^\infty \Pr_x(T>t)\,dt.
+\end{equation}
+A long-time tail does not determine the early-time contribution to this
+integral. Thus $\lambda_1\mathbb E_x T\simeq1$ requires justification;
+it is not a consequence of the similarity transform alone.
+
+\section{First passage and the location of absorption}
+For a reflecting left boundary and absorbing right boundary, the mean
+first-passage time satisfies
+\begin{equation}
+D\tau''-V'\tau'=-1,\qquad \tau'(r)=0,\quad\tau(b)=0.
+\end{equation}
+Multiplication by $e^{-V/D}$ and two integrations give
+\begin{equation}\label{eq:mfpt}
+\tau_b(x)=\frac1D\int_x^b e^{V(y)/D}
+                    \int_r^y e^{-V(z)/D}\,dz\,dy.
+\end{equation}
+Let $x_a$ be a minimum, $x_s$ the adjacent maximum, and
+$\Delta V=V(x_s)-V(x_a)$. If $b$ lies a fixed distance beyond the saddle
+and no competing bottleneck dominates the integral, Laplace expansion gives
+\begin{equation}\label{eq:kramers}
+T_K^{(b)}=\frac{2\pi}{\sqrt{V''(x_a)|V''(x_s)|}}e^{\Delta V/D}.
+\end{equation}
+At $b=x_s$, only half of the saddle Gaussian is included and the leading
+mean time is $T_K^{(x_s)}=T_K^{(b)}/2$. The inverse times are the
+corresponding Kramers rate approximations. The boundary is a definition
+of the measured first-passage event: the underlying trajectory need not
+physically terminate at the top. Return crossings remain possible in the
+unabsorbed process. A boundary approaching the saddle on a $\sqrt D$
+scale requires a different, crossover approximation.
+
+Figure~\ref{fig:geometry} specifies our symmetric benchmark,
+$V(x)=(x^2-1)^2/4$, $r=-2$, $x_a=-1$, and $b=0$ or $1$.
+Here $\Delta V=1/4$, $V''(x_a)=2$, and $|V''(x_s)|=1$.
+At finite noise the ratio of the two MFPTs is not exactly two.
+Symmetry suppresses the algebraic half-saddle asymmetry, making this
+example insufficient to test the generic correction.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=\linewidth]{figures/geometry.pdf}
+\caption{The symmetric quartic benchmark. The two absorbing locations
+specify alternative experiments, not two simultaneous absorbing boundaries.
+The reflecting wall is $r=-2$; its potential height, $V(-2)=2.25$, lies
+above the displayed vertical range. The initial point is $x_a=-1$.}
+\label{fig:geometry}
+\end{figure}
+
+To expose the suppressed term, use $V_\eta(x)=(x^2-1)^2/4+\eta x$,
+with $\eta=\pm0.1$, and place $b$ at the right minimum. Write
+$\alpha=-V_\eta''(x_s)>0$ and $c=V_\eta'''(x_s)$. Near the saddle,
+\begin{equation}
+V_\eta(x_s+z)=V_\eta(x_s)-\alpha z^2/2+cz^3/6+O(z^4).
+\end{equation}
+In the left half of the saddle integral, substitute $z=-\sqrt{D/\alpha}\,s$.
+The cubic perturbation contributes a term proportional to
+$-\sqrt D\int_0^\infty s^3e^{-s^2/2}ds=-2\sqrt D$.
+Its odd contribution vanishes for the full saddle integral. Consequently,
+\begin{equation}\label{eq:tilt}
+\begin{gathered}
+R\equiv\frac{\tau_b(x_a)}{2\tau_{x_s}(x_a)}=1+C_\eta\sqrt D+O(D),\\
+C_\eta=\frac{c\sqrt2}{3\sqrt\pi\,\alpha^{3/2}}.
+\end{gathered}
+\end{equation}
+For these tilts, $C_\eta=\pm0.168921933$. This is a local Laplace
+expansion under the same isolated-well assumptions, not a new general
+escape law. It supplies a sensitive boundary-convention test.
+
+\section{Numerical benchmarks and their limits}
+Table~\ref{tab:validation} summarizes what is actually tested. The
+supplement contains both scripts, all reference outputs, figure-generation
+code, and reproduction instructions. An acceptance tolerance is not an
+error estimate for every printed digit.
+\begin{table*}[tb]
+\centering\small
+\caption{Validation map. Observed agreement is distinguished from the nature of the check.}
+\label{tab:validation}
+\begin{tabular}{@{}p{.19\textwidth}p{.37\textwidth}p{.35\textwidth}@{}}\toprule
+Quantity & Check & Interpretation and limitation\\\midrule
+Bound energies & Analytic roots versus finite differences; mesh and domain refinement & Separate discretization; interface and finite-box errors remain.\\
+Scattering amplitudes & Four matching equations versus scalar transmission; flux error $5.33\times10^{-15}$ & Algebraic consistency; no wavepacket or complex-scaling check.\\
+Principal escape rate & Green inversion versus RK4 shooting; relative difference $<10^{-10}$ for $D\ge0.025$ & Different discretizations; shooting bracket uses the Green estimate.\\
+Second escape mode & Four Sturm meshes and Richardson extrapolation; successive extrapolations differ by $<10^{-8}$ & Includes nonzero-Robin and moderate-noise first-mode checks.\\
+Boundary correction & Tilted MFPT quadrature, mesh refinement, fit-window and degree checks & All fitted intercepts within $10^{-5}$ of Eq.~(\ref{eq:tilt}); not a rigorous error bound.\\\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Computing the escape spectrum}
+The backward generator is $L_b=D\partial_x^2-V'\partial_x$. Its positive
+inverse with reflecting--absorbing boundaries is
+\begin{equation}\label{eq:green}
+(Kf)(x)=\frac1D\int_x^b e^{V(y)/D}\int_r^y e^{-V(z)/D}f(z)\,dz\,dy.
+\end{equation}
+The largest eigenvalue of $K$ is $1/\lambda_1$, and $K1=\tau$.
+Scaling $\widehat K=e^{-\Delta V/D}K$ avoids large Arrhenius factors.
+Positive power iteration on trapezoidal meshes of 1500, 3000, and 6000
+subintervals is followed by Richardson extrapolation
+$Q_R=(4Q_{6000}-Q_{3000})/3$. Positivity identifies the principal mode;
+mesh comparisons estimate quadrature error separately from iteration error.
+
+A second computation solves
+\begin{equation}\label{eq:shoot}
+Df''-V'f'+\lambda f=0,\qquad f(r)=1,\quad f'(r)=0,
+\end{equation}
+and finds $f(b)=0$ using RK4 and a bracketed secant iteration. The map
+$u=e^{[V(r)-V(x)]/(2D)}f$ recovers the transformed boundary determinant.
+The 6000- and 12000-subinterval solutions check refinement and sampled
+nodelessness. Their root search is initialized within $\pm10\%$ of the
+Green estimate, so it is not an independent search for the lowest mode.
+
+A symmetric tridiagonal discretization of Eq.~(\ref{eq:H}), with the
+Robin condition in Eq.~(\ref{eq:bc}), supplies $\lambda_2$ through Sturm
+counts. Four meshes up to 12000 subintervals test second-order convergence.
+A flat-potential test, a linear-potential test with nonzero Robin term,
+and first-eigenvalue comparisons at $D=0.1,0.05$ exercise the boundary
+implementation as well as the interior operator.
+
+At $D=0.1$, $b=0$, the extrapolated Green rate is $0.0335452873$ and
+$\lambda_1\tau(-1)=1.03390945$. At $D=0.0125$ these become
+$9.09651425\times10^{-10}$ and $1+2.675\times10^{-9}$.
+The corresponding values for $b=1$ are $4.54825711\times10^{-10}$
+and $1+3.165\times10^{-9}$. Figure~\ref{fig:spectrum} shows increasing
+spectral separation. It supports a dominant long-lived mode; the separately
+computed MFPT product tests its relevance to the chosen initial position.
+
+At the smallest noise, shooting loses accuracy relative to Green inversion:
+the cross-method tolerance is relaxed to $10^{-8}$. Extended precision is
+recorded through its actual machine epsilon, and a float64 comparison is
+required to agree in the principal rate within $10^{-10}$. Small differences
+such as $\lambda_1\tau-1$ require greater care than the rate itself.
+The scripts use explicit exceptions, including when Python is run with
+optimization enabled; full precision and execution metadata accompany each run.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=\linewidth]{figures/spectrum.pdf}
+\caption{The stochastic escape spectrum. (a) Extrapolated Green estimates
+of $\lambda_1$. (b) The ratio of the extrapolated second and first
+eigenvalues. Lines connect the computed noise levels and are not fits.
+The smaller rate for beyond-saddle absorption reflects the different event.}
+\label{fig:spectrum}
+\end{figure}
+
+\subsection{Testing asymptotics without hiding symmetry}
+For the symmetric quartic, the well and saddle Laplace expansions each
+contribute $3D/4$, giving $\tau/T_K=1+3D/2+O(D^2)$ for both boundary
+conventions, apart from exponentially small endpoint effects.
+Figure~\ref{fig:corrections}(a) shows why finite-noise data should not be
+identified with the leading Kramers expression. Supplementary calculations
+down to $D=0.003$ give a quadratic extrapolation of
+$(\tau/T_K-1)/D$ to $1.500160$, consistent with $3/2$.
+
+For the tilted quartic, log-scaled quadrature at seven noise levels from
+$0.003$ to $0.00005$ tests Eq.~(\ref{eq:tilt}); no tilted eigenvalues
+are computed. Meshes of 3000, 6000, and 12000 segments and Richardson
+extrapolation control integration error. Quadratic and cubic fits in
+$\sqrt D$ over the final four or five points give intercepts within
+$3.48\times10^{-6}$ of the analytic coefficient. Figure~\ref{fig:corrections}(b)
+uses a sign-normalized ordinate to show both limits on the same scale.
+The fit spread is numerical evidence, not a statistical confidence interval.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=\linewidth]{figures/corrections.pdf}
+\caption{Finite-noise corrections. (a) Symmetric-quartic MFPT divided by
+the boundary-appropriate Kramers time; the dotted line is the first
+algebraic correction. (b) Sign-normalized tilted-quartic coefficient;
+the dotted limit is $|C_\eta|=0.168921933$. Symbols show computed values;
+connecting lines do not assert monotonic convergence.}
+\label{fig:corrections}
+\end{figure}
+
+\section{Using the comparison in instruction}
+The examples support three computational exercises. First, compare a pole
+width with complete half-height crossings and determine when the two cease
+to agree. Second, change the absorbing boundary while leaving the drift
+unchanged and predict the leading MFPT prefactor before calculating it.
+Third, break the saddle symmetry and recover the coefficient of $\sqrt D$.
+These exercises separate a physical observable from the numerical procedure
+used to estimate it; they have not been evaluated in a classroom study.
+
+The instructive connection is an operator transformation together with
+its domain. A real escape eigenvalue and a complex scattering pole can
+both describe decay without being the same spectral object. Similarly,
+a well-resolved numerical eigenvalue need not equal an inverse point-start
+MFPT at finite noise. Keeping these distinctions visible makes solvable
+models useful tests of both physical interpretation and numerical practice.
+
+\section*{Conflict of interest}
+The author has no conflicts of interest to disclose.
+
+\section*{Data and code availability}
+The accompanying repository contains \texttt{jost.py},
+\texttt{escape\_spectrum.py}, their JSON reference outputs, and
+\texttt{make\_figures.py}, with reproduction instructions and detailed
+validation notes. No experimental data are used.
+
+\section*{Use of AI tools}
+OpenAI ChatGPT/Codex and Anthropic Claude were used to assist with
+derivations, Python code development and debugging, numerical checks,
+literature searches, figures, and drafting and revision of the text.
+The author is responsible for the content.
+
+\begin{thebibliography}{99}
+\bibitem{Newton1982} R.~G. Newton, \emph{Scattering Theory of Waves and Particles}, 2nd ed. (Springer-Verlag, New York, 1982).
+\bibitem{Sprung1996} D.~W.~L. Sprung, H. Wu, and J. Martorell, ``Poles, bound states, and resonances illustrated by the square well potential,'' Am. J. Phys. \textbf{64}, 136--144 (1996), \href{https://doi.org/10.1119/1.18131}{doi:10.1119/1.18131}.
+\bibitem{Kramers1940} H.~A. Kramers, ``Brownian motion in a field of force and the diffusion model of chemical reactions,'' Physica \textbf{7}, 284--304 (1940).
+\bibitem{Hanggi1990} P. H\"anggi, P. Talkner, and M. Borkovec, ``Reaction-rate theory: fifty years after Kramers,'' Rev. Mod. Phys. \textbf{62}, 251--341 (1990).
+\bibitem{Risken1996} H. Risken, \emph{The Fokker--Planck Equation: Methods of Solution and Applications}, 2nd ed. (Springer-Verlag, Berlin, 1996).
+\bibitem{Zhan2019} Y. Zhan and B.~D. Shizgal, ``Diffusion in a bistable system: The eigenvalue spectrum of the Fokker--Planck operator and Kramers' reaction rate theory,'' Phys. Rev. E \textbf{99}, 042101 (2019), \href{https://doi.org/10.1103/PhysRevE.99.042101}{doi:10.1103/PhysRevE.99.042101}.
+\bibitem{Witten1982} E. Witten, ``Supersymmetry and Morse theory,'' J. Differential Geom. \textbf{17}, 661--692 (1982), \href{https://doi.org/10.4310/jdg/1214437492}{doi:10.4310/jdg/1214437492}.
+\bibitem{HelfferSjostrand1985} B. Helffer and J. Sj\"ostrand, ``Puits multiples en m\'ecanique semi-classique IV. \'Etude du complexe de Witten,'' Commun. Partial Differ. Equ. \textbf{10}, 245--340 (1985).
+\bibitem{HelfferKleinNier2004} B. Helffer, M. Klein, and F. Nier, ``Quantitative analysis of metastability in reversible diffusion processes via a Witten complex approach,'' Mat. Contemp. \textbf{26}, 41--86 (2004).
+\bibitem{HelfferNier2006} B. Helffer and F. Nier, ``Quantitative analysis of metastability in reversible diffusion processes via a Witten complex approach: the case with boundary,'' M\'em. Soc. Math. Fr., no.~105 (2006), \href{https://doi.org/10.24033/msmf.417}{doi:10.24033/msmf.417}.
+\bibitem{Bovier2004} A. Bovier, M. Eckhoff, V. Gayrard, and M. Klein, ``Metastability in reversible diffusion processes I. Sharp asymptotics for capacities and exit times,'' J. Eur. Math. Soc. \textbf{6}, 399--424 (2004).
+\bibitem{Bovier2005} A. Bovier, V. Gayrard, and M. Klein, ``Metastability in reversible diffusion processes II. Precise asymptotics for small eigenvalues,'' J. Eur. Math. Soc. \textbf{7}, 69--99 (2005).
+\bibitem{Lelievre2025} T. Leli\`evre, D. Le Peutrec, and B. Nectoux, ``Eyring--Kramers exit rates for the overdamped Langevin dynamics: the case with saddle points on the boundary,'' J. \'Ec. polytech. Math. \textbf{12}, 881--982 (2025), \href{https://doi.org/10.5802/jep.303}{doi:10.5802/jep.303}.
+\end{thebibliography}
+\end{document}
